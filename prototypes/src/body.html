@@ -31,14 +31,15 @@
         <input class="field" id="gsearch" placeholder="Найти ГРЗ: А123ВС77, А*77" autocomplete="off" aria-label="Поиск ГРЗ">
         <span class="kbd">Ctrl K</span>
       </div>
-      <select class="field hide-sm" style="width:auto" aria-label="Объект"><option>Завод «Север»</option><option>Логистический центр «Юг»</option></select>
+      <select class="field compact" id="site-select" aria-label="Объект"><option value="north">Завод «Север»</option><option value="south">Логистический центр «Юг»</option></select>
       <button class="btn btn-icon" id="proto-btn" data-kit-menu="#proto-pop" aria-label="Параметры прототипа">{{ic:sliders}}</button>
       <button class="btn btn-icon" data-kit-theme aria-label="Сменить тему">{{ic:moon}}</button>
-      <button class="btn btn-subtle hide-sm" data-kit-menu="#user-menu">{{ic:person}}Сидоров А. В.</button>
+      <select class="field compact" id="role-select" aria-label="Роль демонстрации"><option value="security">Оператор СБ</option><option value="gate">Оператор КПП</option><option value="analyst">Аналитик</option><option value="admin">Администратор</option></select>
     </header>
 
+    <div class="card alarm" id="alert-banner" role="status" hidden></div>
     <main id="view" tabindex="-1"></main>
-    <div class="fixture-note">Данные — фикстура, обновлено <span id="fx-time"></span>. Прототип не подключён к Интеллект X.</div>
+    <div class="fixture-note">Демо-данные · архив, камеры, СКУД и отправка уведомлений имитируются · обновлено <span id="fx-time"></span>. Прототип не подключён к Интеллект X.</div>
   </div>
 </div>
 
@@ -52,12 +53,6 @@
   <label class="choice"><input type="checkbox" class="switch" role="switch" id="pp-big"> Крупный режим (видеостена)</label>
   <div class="helper">Горячие клавиши КПП: F2 пропустить · F4 отказать · F6 исправить ГРЗ · F8 гостевой</div>
 </div>
-<div class="menu" id="user-menu" hidden role="menu" style="width:220px">
-  <div class="menu-head" style="padding:8px 12px"><div class="h-sm">Сидоров А. В.</div><div class="cap muted">Оператор КПП · смена 08:00–20:00</div></div>
-  <button class="menu-item" role="menuitem">{{ic:person}}Профиль</button>
-  <button class="menu-item" role="menuitem">{{ic:sync}}Сменить пользователя</button>
-</div>
-
 <!-- right sheet: vehicle / entry card -->
 <div class="sheet-scrim" id="sheet-scrim" hidden></div>
 <aside class="sheet" id="sheet" aria-label="Карточка" tabindex="-1"></aside>
